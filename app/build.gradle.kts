@@ -6,13 +6,13 @@ plugins {
 }
 
 android {
-    namespace = "com.chetanbisariya.hydrapulse"
-    compileSdk = 35
+    namespace = "com.exainfra.hydrapulse"
+    compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.chetanbisariya.hydrapulse"
-        minSdk = 26
-        targetSdk = 35
+        applicationId = "com.exainfra.hydrapulse"
+        minSdk = 35
+        targetSdk = 37
         versionCode = 1
         versionName = "1.0.0"
 

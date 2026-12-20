@@ -1,6 +1,6 @@
 # HydraPulse — Google Play Store Publishing Graphics Kit
 
-**Application:** HydraPulse (`com.chetanbisariya.hydrapulse`)  
+**Application:** HydraPulse (`com.exainfra.hydrapulse`)  
 **Target Market:** Google Play Store India & Global (13 localizations)  
 **Policy Compliance:** 100% offline-first, generated strictly with local tools (Python, Pillow, headless Chromium SVG/HTML rendering, Android SDK ADB & UI Automator). Zero cloud AI image APIs or external subscriptions used.
 

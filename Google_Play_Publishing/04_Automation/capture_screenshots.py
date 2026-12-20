@@ -18,7 +18,7 @@ from PIL import Image
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 SCREENSHOTS_ROOT = PROJECT_ROOT / "Google_Play_Publishing" / "03_Screenshots"
 RAW_DIR = SCREENSHOTS_ROOT / "Raw_Screenshots"
-PACKAGE_NAME = "com.chetanbisariya.hydrapulse"
+PACKAGE_NAME = "com.exainfra.hydrapulse"
 MAIN_ACTIVITY = f"{PACKAGE_NAME}/.MainActivity"
 
 

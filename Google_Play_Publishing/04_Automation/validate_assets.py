@@ -385,7 +385,7 @@ def generate_html_dashboard(report: dict, alt_map: dict[str, str]) -> None:
     <img src="01_App_Icon/icon_512x512.png" alt="HydraPulse"/>
     <div>
       <h1>HydraPulse — Google Play Graphics Dashboard</h1>
-      <p>com.chetanbisariya.hydrapulse • Offline Validation &amp; Asset Preview</p>
+      <p>com.exainfra.hydrapulse • Offline Validation &amp; Asset Preview</p>
     </div>
   </div>
   <div class="controls">
@@ -538,7 +538,7 @@ def main() -> None:
     failed = sum(1 for c in checks if c.status == "FAIL")
 
     report = {
-        "package_name": "com.chetanbisariya.hydrapulse",
+        "package_name": "com.exainfra.hydrapulse",
         "app_name": "HydraPulse",
         "summary": {
             "total_checked": len(checks),

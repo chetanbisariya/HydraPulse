@@ -1,6 +1,6 @@
 # HydraPulse — Offline Water Intake Calculator & Smart Reminder
 
-**HydraPulse** (`com.chetanbisariya.hydrapulse`) is a 100% offline-first Android application built with Kotlin, Jetpack Compose (Material 3), Room, DataStore, `AlarmManager`, `WorkManager`, and Jetpack Glance.
+**HydraPulse** (`com.exainfra.hydrapulse`) is a 100% offline-first Android (API 35+ / Android 15+) application built with Kotlin, Jetpack Compose (Material 3), Room, DataStore, `AlarmManager`, `WorkManager`, and Jetpack Glance.
 
 ## Key Capabilities
 - **Zero Network Permissions:** No `INTERNET` permission, no cloud dependencies, no recurring costs.
@@ -11,7 +11,7 @@
 - **13 Localizations:** English, Hindi, Tamil, Telugu, Kannada, Malayalam, Bengali, Marathi, Gujarati, Spanish, French, German, and Arabic (RTL).
 
 ## Opening & Building in Android Studio
-1. Open the `HydraPulse` directory in Android Studio (Ladybug or newer, JDK 17).
+1. Open the `HydraPulse` directory in Android Studio (Ladybug or newer, JDK 17+, Android 15 / API 35+ device or emulator).
 2. Let Gradle sync using the bundled `gradle/libs.versions.toml` catalog.
 3. Run unit tests and debug build:
    ```bash
