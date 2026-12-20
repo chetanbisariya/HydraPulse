@@ -1,0 +1,33 @@
+{
+  "adb_path": "C:\\Users\\cheta\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+  "emulator_path": "C:\\Users\\cheta\\AppData\\Local\\Android\\Sdk\\emulator\\emulator.exe",
+  "available_avds": [],
+  "connected_devices": [
+    {
+      "serial": "adb-A0ZXCGRN45502988-C7WccB._adb-tls-connect._tcp",
+      "model": "ARSP25MTA14A1",
+      "width_px": 1080,
+      "height_px": 2460,
+      "density": 480,
+      "smallest_width_dp": 360.0,
+      "category": "phone"
+    }
+  ],
+  "captured_by_category": {
+    "phone": [
+      "phone_01_dashboard.png",
+      "phone_02_dashboard_ai_logs.png",
+      "phone_03_ai_coach.png",
+      "phone_04_calculator.png",
+      "phone_05_reminders.png",
+      "phone_06_history_charts.png",
+      "phone_07_history_heatmap.png",
+      "phone_08_settings_dark.png"
+    ]
+  },
+  "blockers": [
+    "7-inch Tablet: No connected tablet_7 device or Android emulator AVD available locally (SDK system-images not installed; avds=[]).",
+    "10-inch Tablet: No connected tablet_10 device or Android emulator AVD available locally (SDK system-images not installed; avds=[]).",
+    "Foldable: No connected foldable device or Android emulator AVD available locally (SDK system-images not installed; avds=[])."
+  ]
+}

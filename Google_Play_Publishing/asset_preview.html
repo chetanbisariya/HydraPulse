@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>HydraPulse — Google Play Store Asset Dashboard</title>
+<style>
+  :root {
+    --bg: #F4F9FC;
+    --surface: #FFFFFF;
+    --surface-2: #E8F4FA;
+    --text: #10242E;
+    --muted: #4A6572;
+    --border: #CBE2EE;
+    --primary: #006783;
+    --primary-text: #FFFFFF;
+    --pass-bg: #DCFCE7;
+    --pass-fg: #166534;
+    --warn-bg: #FEF3C7;
+    --warn-fg: #92400E;
+    --fail-bg: #FEE2E2;
+    --fail-fg: #991B1B;
+  }
+  [data-theme="dark"] {
+    --bg: #0B1419;
+    --surface: #122028;
+    --surface-2: #182C37;
+    --text: #E2F1F8;
+    --muted: #93B4C4;
+    --border: #233E4D;
+    --primary: #66D3FF;
+    --primary-text: #002838;
+    --pass-bg: #14532D;
+    --pass-fg: #BBF7D0;
+    --warn-bg: #78350F;
+    --warn-fg: #FDE68A;
+    --fail-bg: #7F1D1D;
+    --fail-fg: #FECACA;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", "Roboto", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .brand img { width: 44px; height: 44px; border-radius: 12px; }
+  .brand h1 { margin: 0; font-size: 20px; }
+  .brand p { margin: 0; font-size: 13px; color: var(--muted); }
+  .controls { display: flex; align-items: center; gap: 12px; }
+  .theme-btn {
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 8px 16px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  main { max-width: 1360px; margin: 0 auto; padding: 28px 24px 64px; }
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+    margin-bottom: 32px;
+  }
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px 18px;
+  }
+  .stat-card .k { font-size: 12px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); font-weight: 700; }
+  .stat-card .v { font-size: 26px; font-weight: 800; margin-top: 4px; color: var(--primary); }
+  section { margin-bottom: 42px; }
+  h2 { font-size: 20px; margin: 0 0 16px; border-left: 4px solid var(--primary); padding-left: 12px; }
+  .grid { display: grid; gap: 18px; }
+  .grid.icons { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+  .grid.features { grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); }
+  .grid.screenshots { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .thumb-wrap {
+    background: var(--surface-2);
+    padding: 14px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .thumb-wrap img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    display: block;
+  }
+  .phone-frame .thumb-wrap img {
+    border-radius: 18px;
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.22);
+  }
+  .card-body { padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .fname { font-weight: 700; font-size: 14px; word-break: break-word; }
+  .meta { font-size: 12.5px; color: var(--muted); }
+  .issues { font-size: 12px; color: var(--fail-fg); background: var(--fail-bg); padding: 6px 8px; border-radius: 8px; }
+  .badge {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .badge.pass { background: var(--pass-bg); color: var(--pass-fg); }
+  .badge.warn { background: var(--warn-bg); color: var(--warn-fg); }
+  .badge.fail { background: var(--fail-bg); color: var(--fail-fg); }
+  .dl-btn {
+    margin-top: auto;
+    display: inline-block;
+    text-align: center;
+    text-decoration: none;
+    background: var(--primary);
+    color: var(--primary-text);
+    font-weight: 700;
+    font-size: 13px;
+    padding: 8px 12px;
+    border-radius: 10px;
+  }
+  .mask-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 18px;
+    margin-bottom: 18px;
+  }
+  .mask-sample { text-align: center; font-size: 12px; color: var(--muted); }
+  .mask-sample img { width: 96px; height: 96px; display: block; margin-bottom: 6px; }
+  .mask-squircle { border-radius: 22px; }
+  .mask-circle { border-radius: 50%; }
+  .mask-square { border-radius: 0; }
+  .blocker-box {
+    background: var(--surface);
+    border: 1px dashed var(--border);
+    border-radius: 16px;
+    padding: 20px;
+  }
+  .blocker-box .hint { color: var(--muted); font-size: 13px; margin-bottom: 0; }
+  code { background: var(--surface-2); padding: 2px 6px; border-radius: 6px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <img src="01_App_Icon/icon_512x512.png" alt="HydraPulse"/>
+    <div>
+      <h1>HydraPulse — Google Play Graphics Dashboard</h1>
+      <p>com.chetanbisariya.hydrapulse • Offline Validation &amp; Asset Preview</p>
+    </div>
+  </div>
+  <div class="controls">
+    <span class="badge pass">18/18 Assets Passed</span>
+    <button class="theme-btn" onclick="toggleTheme()">Toggle Dark / Light</button>
+  </div>
+</header>
+<main>
+  <div class="summary-grid">
+    <div class="stat-card"><div class="k">Validated Assets</div><div class="v">18 / 18</div></div>
+    <div class="stat-card"><div class="k">Phone Screenshots</div><div class="v">8 / 8</div></div>
+    <div class="stat-card"><div class="k">Feature Graphics</div><div class="v">4</div></div>
+    <div class="stat-card"><div class="k">App Icon Concepts</div><div class="v">5 + Final</div></div>
+  </div>
+
+  <section>
+    <h2>Final App Icon &amp; Adaptive Mask Previews</h2>
+    <div class="mask-row">
+      <div class="mask-sample"><img class="mask-square" src="01_App_Icon/icon_512x512.png" alt="Square"/>Full-bleed 512×512</div>
+      <div class="mask-sample"><img class="mask-squircle" src="01_App_Icon/icon_512x512.png" alt="Play Squircle"/>Google Play Squircle</div>
+      <div class="mask-sample"><img class="mask-circle" src="01_App_Icon/icon_512x512.png" alt="Circle"/>Pixel / Launcher Circle</div>
+      <div>
+        <strong>Editable Vector Source:</strong> <a href="01_App_Icon/icon_source.svg" download>icon_source.svg</a><br/>
+        <span class="meta">Adaptive XMLs + mdpi–xxxhdpi densities generated in <code>01_App_Icon/android_res/</code></span>
+      </div>
+    </div>
+    <div class="grid icons">
+      
+        <article class="card ">
+          <div class="thumb-wrap">
+            <img src="01_App_Icon/icon_512x512.png" alt="HydraPulse app icon featuring a luminous cyan water droplet and white hydration pulse wave on an ocean-teal gradient." loading="lazy"/>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <span class="fname">icon_512x512.png</span>
+              <span class="badge pass">PASS</span>
+            </div>
+            <div class="meta">512×512 • RGBA • 142.9 KB</div>
+            
+            <a class="dl-btn" href="01_App_Icon/icon_512x512.png" download>Download PNG</a>
+          </div>
+        </article>
+      
+        <article class="card ">
+          <div class="thumb-wrap">
+            <img src="01_App_Icon/icon_variants/flat_design.png" alt="01_App_Icon/icon_variants/flat_design.png" loading="lazy"/>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <span class="fname">flat_design.png</span>
+              <span class="badge pass">PASS</span>
+            </div>
+            <div class="meta">512×512 • RGBA • 12.2 KB</div>
+            
+            <a class="dl-btn" href="01_App_Icon/icon_variants/flat_design.png" download>Download PNG</a>
+          </div>
+        </article>
+        <article class="card ">
+          <div class="thumb-wrap">
+            <img src="01_App_Icon/icon_variants/futuristic.png" alt="01_App_Icon/icon_variants/futuristic.png" loading="lazy"/>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <span class="fname">futuristic.png</span>
+              <span class="badge pass">PASS</span>
+            </div>
+            <div class="meta">512×512 • RGBA • 122.5 KB</div>
+            
+            <a class="dl-btn" href="01_App_Icon/icon_variants/futuristic.png" download>Download PNG</a>
+          </div>
+        </article>
+        <article class="card ">
+          <div class="thumb-wrap">
+            <img src="01_App_Icon/icon_variants/minimalistic.png" alt="01_App_Icon/icon_variants/minimalistic.png" loading="lazy"/>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <span class="fname">minimalistic.png</span>
+              <span class="badge pass">PASS</span>
+            </div>
+            <div class="meta">512×512 • RGBA • 13.6 KB</div>
+            
+            <a class="dl-btn" href="01_App_Icon/icon_variants/minimalistic.png" download>Download PNG</a>
+          </div>
+        </article>
+        <article class="card ">
+          <div class="thumb-wrap">
+            <img src="01_App_Icon/icon_variants/premium_gradient.png" alt="01_App_Icon/icon_variants/premium_gradient.png" loading="lazy"/>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <span class="fname">premium_gradient.png</span>
+              <span class="badge pass">PASS</span>
+            </div>
+            <div class="meta">512×512 • RGBA • 142.9 KB</div>
+            
+            <a class="dl-btn" href="01_App_Icon/icon_variants/premium_gradient.png" download>Download PNG</a>
+          </div>
+        </article>
+        <article class="card ">
+          <div class="thumb-wrap">
+            <img src="01_App_Icon/icon_variants/three_dimensional.png" alt="01_App_Icon/icon_variants/three_dimensional.png" loading="lazy"/>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <span class="fname">three_dimensional.png</span>
+              <span class="badge pass">PASS</span>
+            </div>
+            <div class="meta">512×512 • RGBA • 115.9 KB</div>
+            
+            <a class="dl-btn" href="01_App_Icon/icon_variants/three_dimensional.png" download>Download PNG</a>
+          </div>
+        </article>
+    </div>
+  </section>
+
+  <section>
+    <h2>Feature Graphic (1024×500, 24-bit RGB PNG)</h2>
+    <div class="grid features">
+      
+        <article class="card ">
+          <div class="thumb-wrap">
+            <img src="02_Feature_Graphic/feature_graphic.png" alt="HydraPulse banner showing its offline hydration coach value proposition next to the live animated fluid gauge dashboard." loading="lazy"/>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <span class="fname">feature_graphic.png</span>
+              <span class="badge pass">PASS</span>
+            </div>
+            <div class="meta">1024×500 • RGB • 191.0 KB</div>
+            
+            <a class="dl-btn" href="02_Feature_Graphic/feature_graphic.png" download>Download PNG</a>
+          </div>
+        </article>
+      
+        <article class="card ">
+          <div class="thumb-wrap">
+            <img src="02_Feature_Graphic/variants/variant_01.png" alt="02_Feature_Graphic/variants/variant_01.png" loading="lazy"/>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <span class="fname">variant_01.png</span>
+              <span class="badge pass">PASS</span>
+            </div>
+            <div class="meta">1024×500 • RGB • 191.0 KB</div>
+            
+            <a class="dl-btn" href="02_Feature_Graphic/variants/variant_01.png" download>Download PNG</a>
+          </div>
+        </article>
+        <article class="card ">
+          <div class="thumb-wrap">
+            <img src="02_Feature_Graphic/variants/variant_02.png" alt="02_Feature_Graphic/variants/variant_02.png" loading="lazy"/>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <span class="fname">variant_02.png</span>
+              <span class="badge pass">PASS</span>
+            </div>
+            <div class="meta">1024×500 • RGB • 190.7 KB</div>
+            
+            <a class="dl-btn" href="02_Feature_Graphic/variants/variant_02.png" download>Download PNG</a>
+          </div>
+        </article>
+        <article class="card ">
+          <div class="thumb-wrap">
+            <img src="02_Feature_Graphic/variants/variant_03.png" alt="02_Feature_Graphic/variants/variant_03.png" loading="lazy"/>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <span class="fname">variant_03.png</span>
+              <span class="badge pass">PASS</span>
+            </div>
+            <div class="meta">1024×500 • RGB • 229.8 KB</div>
+            
+            <a class="dl-btn" href="02_Feature_Graphic/variants/variant_03.png" download>Download PNG</a>
+          </div>
+        </article>
+    </div>
+  </section>
+
+  <section>
+    <h2>Phone Marketing Screenshots (1080×1920 Portrait)</h2>
+    <div class="grid screenshots">
+      
+        <article class="card phone-frame">
+          <div class="thumb-wrap">
+            <img src="03_Screenshots/Phone/screenshot_01.png" alt="HydraPulse Today screen showing animated water wave progress gauge, beverage multipliers, and quick-add drink presets." loading="lazy"/>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <span class="fname">screenshot_01.png</span>
+              <span class="badge pass">PASS</span>
+            </div>
+            <div class="meta">1080×1920 • RGB • 381.8 KB</div>
+            
+            <a class="dl-btn" href="03_Screenshots/Phone/screenshot_01.png" download>Download PNG</a>
+          </div>
+        </article>
+        <article class="card phone-frame">
+          <div class="thumb-wrap">
+            <img src="03_Screenshots/Phone/screenshot_02.png" alt="HydraPulse dashboard highlighting the HydraAI Coach pacing card, Momentum score, and today&#x27;s intake log entries." loading="lazy"/>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <span class="fname">screenshot_02.png</span>
+              <span class="badge pass">PASS</span>
+            </div>
+            <div class="meta">1080×1920 • RGB • 404.6 KB</div>
+            
+            <a class="dl-btn" href="03_Screenshots/Phone/screenshot_02.png" download>Download PNG</a>
+          </div>
+        </article>
+        <article class="card phone-frame">
+          <div class="thumb-wrap">
+            <img src="03_Screenshots/Phone/screenshot_03.png" alt="HydraPulse scientific calculator computing daily water targets from body weight, workouts, climate, and step count." loading="lazy"/>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <span class="fname">screenshot_03.png</span>
+              <span class="badge pass">PASS</span>
+            </div>
+            <div class="meta">1080×1920 • RGB • 388.7 KB</div>
+            
+            <a class="dl-btn" href="03_Screenshots/Phone/screenshot_03.png" download>Download PNG</a>
+          </div>
+        </article>
+        <article class="card phone-frame">
+          <div class="thumb-wrap">
+            <img src="03_Screenshots/Phone/screenshot_04.png" alt="HydraPulse Reminders screen with AI Cadence Advisor, wake-to-sleep window controls, and custom notification slots." loading="lazy"/>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <span class="fname">screenshot_04.png</span>
+              <span class="badge pass">PASS</span>
+            </div>
+            <div class="meta">1080×1920 • RGB • 370.2 KB</div>
+            
+            <a class="dl-btn" href="03_Screenshots/Phone/screenshot_04.png" download>Download PNG</a>
+          </div>
+        </article>
+        <article class="card phone-frame">
+          <div class="thumb-wrap">
+            <img src="03_Screenshots/Phone/screenshot_05.png" alt="HydraAI on-device coach chat answering workout fluid loss with an instant Electrolyte Bottle quick-log action button." loading="lazy"/>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <span class="fname">screenshot_05.png</span>
+              <span class="badge pass">PASS</span>
+            </div>
+            <div class="meta">1080×1920 • RGB • 523.3 KB</div>
+            
+            <a class="dl-btn" href="03_Screenshots/Phone/screenshot_05.png" download>Download PNG</a>
+          </div>
+        </article>
+        <article class="card phone-frame">
+          <div class="thumb-wrap">
+            <img src="03_Screenshots/Phone/screenshot_06.png" alt="HydraPulse Settings in dark mode displaying Metric/Imperial units, 13 languages, custom containers, and local export." loading="lazy"/>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <span class="fname">screenshot_06.png</span>
+              <span class="badge pass">PASS</span>
+            </div>
+            <div class="meta">1080×1920 • RGB • 483.9 KB</div>
+            
+            <a class="dl-btn" href="03_Screenshots/Phone/screenshot_06.png" download>Download PNG</a>
+          </div>
+        </article>
+        <article class="card phone-frame">
+          <div class="thumb-wrap">
+            <img src="03_Screenshots/Phone/screenshot_07.png" alt="HydraPulse History screen displaying hydration streaks, AI Habit Insights, and interactive 7-day intake bar chart." loading="lazy"/>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <span class="fname">screenshot_07.png</span>
+              <span class="badge pass">PASS</span>
+            </div>
+            <div class="meta">1080×1920 • RGB • 410.3 KB</div>
+            
+            <a class="dl-btn" href="03_Screenshots/Phone/screenshot_07.png" download>Download PNG</a>
+          </div>
+        </article>
+        <article class="card phone-frame">
+          <div class="thumb-wrap">
+            <img src="03_Screenshots/Phone/screenshot_08.png" alt="HydraPulse analytics displaying the 28-day goal heatmap and 30-day effective hydration breakdown by beverage type." loading="lazy"/>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <span class="fname">screenshot_08.png</span>
+              <span class="badge pass">PASS</span>
+            </div>
+            <div class="meta">1080×1920 • RGB • 383.6 KB</div>
+            
+            <a class="dl-btn" href="03_Screenshots/Phone/screenshot_08.png" download>Download PNG</a>
+          </div>
+        </article>
+    </div>
+  </section>
+
+  <section><h2>7-Inch Tablet Screenshots</h2>
+        <div class="blocker-box">
+          <span class="badge warn">BLOCKED (NO FAKE SCREENSHOTS)</span>
+          <p>7-inch Tablet: No connected tablet_7 device or Android emulator AVD available locally (SDK system-images not installed; avds=[]).</p>
+          <p class="hint">Install the corresponding Android Emulator AVD system image and run <code>python 04_Automation/capture_screenshots.py</code> followed by <code>generate_marketing_images.py</code> and <code>validate_assets.py</code>.</p>
+        </div></section>
+  <section><h2>10-Inch Tablet Screenshots</h2>
+        <div class="blocker-box">
+          <span class="badge warn">BLOCKED (NO FAKE SCREENSHOTS)</span>
+          <p>10-inch Tablet: No connected tablet_10 device or Android emulator AVD available locally (SDK system-images not installed; avds=[]).</p>
+          <p class="hint">Install the corresponding Android Emulator AVD system image and run <code>python 04_Automation/capture_screenshots.py</code> followed by <code>generate_marketing_images.py</code> and <code>validate_assets.py</code>.</p>
+        </div></section>
+  <section><h2>Foldable Device Screenshots</h2>
+        <div class="blocker-box">
+          <span class="badge warn">BLOCKED (NO FAKE SCREENSHOTS)</span>
+          <p>Foldable: No connected foldable device or Android emulator AVD available locally (SDK system-images not installed; avds=[]).</p>
+          <p class="hint">Install the corresponding Android Emulator AVD system image and run <code>python 04_Automation/capture_screenshots.py</code> followed by <code>generate_marketing_images.py</code> and <code>validate_assets.py</code>.</p>
+        </div></section>
+</main>
+<script>
+  function toggleTheme() {
+    const root = document.documentElement;
+    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+  }
+</script>
+</body>
+</html>

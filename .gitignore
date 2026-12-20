@@ -1,0 +1,29 @@
+# Gradle & Android build artifacts
+.gradle/
+build/
+app/build/
+*/build/
+.kotlin/
+captures/
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# Local machine & IDE config
+local.properties
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Keystores & secrets
+*.jks
+*.keystore
+
+# Python cache & temp
+**/__pycache__/
+*.pyc
+*.pyo
+.venv/
+*.log

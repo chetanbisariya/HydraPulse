@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#003347"/>
+      <stop offset="52%" stop-color="#006783"/>
+      <stop offset="100%" stop-color="#00898A"/>
+    </linearGradient>
+    <radialGradient id="bgGlow" cx="50%" cy="46%" r="55%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.34"/>
+      <stop offset="70%" stop-color="#006783" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#003347" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="dropGrad" x1="25%" y1="8%" x2="80%" y2="95%">
+      <stop offset="0%" stop-color="#F0FAFF"/>
+      <stop offset="45%" stop-color="#7DD3FC"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+    <linearGradient id="waveFill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0369A1" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#003B52" stop-opacity="0.45"/>
+    </linearGradient>
+    <clipPath id="dropClip">
+      <path d="M256 100 C256 100 150 225 150 295 C150 353.5 197.5 401 256 401 C314.5 401 362 353.5 362 295 C362 225 256 100 256 100 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Full-bleed ocean gradient field -->
+  <rect width="512" height="512" fill="url(#bgGrad)"/>
+  <rect width="512" height="512" fill="url(#bgGlow)"/>
+
+  <!-- Subtle concentric hydration halo rings -->
+  <circle cx="256" cy="272" r="184" fill="none" stroke="#9CF1F0" stroke-opacity="0.14" stroke-width="2.5"/>
+  <circle cx="256" cy="272" r="146" fill="none" stroke="#BDE9FF" stroke-opacity="0.18" stroke-width="2"/>
+
+  <!-- Main luminous water droplet -->
+  <path d="M256 100 C256 100 150 225 150 295 C150 353.5 197.5 401 256 401 C314.5 401 362 353.5 362 295 C362 225 256 100 256 100 Z"
+        fill="url(#dropGrad)"/>
+
+  <!-- Internal fluid wave crest clipped inside droplet -->
+  <g clip-path="url(#dropClip)">
+    <path d="M136 296 Q196 266 256 296 T376 296 L376 420 L136 420 Z" fill="url(#waveFill)"/>
+    <path d="M136 318 Q196 292 256 318 T376 318 L376 420 L136 420 Z" fill="#003E56" opacity="0.28"/>
+    <!-- Specular water highlight on upper-left shoulder -->
+    <path d="M190 278 C190 238 220 185 240 155 C218 205 212 246 218 282 C221 296 190 298 190 278 Z"
+          fill="#FFFFFF" opacity="0.65"/>
+  </g>
+
+  <!-- Crisp pulse wave line across droplet core -->
+  <path d="M168 302 L206 302 L226 264 L250 338 L276 244 L296 302 L344 302"
+        fill="none" stroke="#FFFFFF" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

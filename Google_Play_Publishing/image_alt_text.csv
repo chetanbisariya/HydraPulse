@@ -1,0 +1,11 @@
+file_path,asset_type,char_count,alt_text
+01_App_Icon/icon_512x512.png,App Icon,117,HydraPulse app icon featuring a luminous cyan water droplet and white hydration pulse wave on an ocean-teal gradient.
+02_Feature_Graphic/feature_graphic.png,Feature Graphic,120,HydraPulse banner showing its offline hydration coach value proposition next to the live animated fluid gauge dashboard.
+03_Screenshots/Phone/screenshot_01.png,Phone Screenshot 1,118,"HydraPulse Today screen showing animated water wave progress gauge, beverage multipliers, and quick-add drink presets."
+03_Screenshots/Phone/screenshot_02.png,Phone Screenshot 2,112,"HydraPulse dashboard highlighting the HydraAI Coach pacing card, Momentum score, and today's intake log entries."
+03_Screenshots/Phone/screenshot_03.png,Phone Screenshot 3,115,"HydraPulse scientific calculator computing daily water targets from body weight, workouts, climate, and step count."
+03_Screenshots/Phone/screenshot_04.png,Phone Screenshot 4,114,"HydraPulse Reminders screen with AI Cadence Advisor, wake-to-sleep window controls, and custom notification slots."
+03_Screenshots/Phone/screenshot_05.png,Phone Screenshot 5,117,HydraAI on-device coach chat answering workout fluid loss with an instant Electrolyte Bottle quick-log action button.
+03_Screenshots/Phone/screenshot_06.png,Phone Screenshot 6,117,"HydraPulse Settings in dark mode displaying Metric/Imperial units, 13 languages, custom containers, and local export."
+03_Screenshots/Phone/screenshot_07.png,Phone Screenshot 7,114,"HydraPulse History screen displaying hydration streaks, AI Habit Insights, and interactive 7-day intake bar chart."
+03_Screenshots/Phone/screenshot_08.png,Phone Screenshot 8,114,HydraPulse analytics displaying the 28-day goal heatmap and 30-day effective hydration breakdown by beverage type.
